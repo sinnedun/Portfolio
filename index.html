@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dennis Mark L. Jamero — Full Stack &amp; Mobile App Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a09;
+    --bg-alt:#111110;
+    --surface:#141311;
+    --surface-2:#0e0d0c;
+    --gold:#c9a54a;
+    --gold-soft:#e9cd8c;
+    --gold-dim:#7a652f;
+    --line:rgba(201,165,74,0.22);
+    --line-soft:rgba(201,165,74,0.12);
+    --text:#ece7dc;
+    --text-dim:#a49d8e;
+    --text-faint:#6b6558;
+    --serif:'Cormorant Garamond', serif;
+    --sans:'Jost', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* ambient background texture */
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 75%);
+  }
+
+  ::selection{background:var(--gold-dim);color:var(--bg);}
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px;}
+
+  /* corner bracket motif — the signature element */
+  .bracketed{position:relative;}
+  .bracketed::before,
+  .bracketed::after,
+  .bracketed .bk-tl, .bracketed .bk-tr, .bracketed .bk-bl, .bracketed .bk-br{
+    content:'';
+    position:absolute;
+    width:14px;height:14px;
+    border:1px solid var(--gold);
+    opacity:0.85;
+  }
+  .bracketed::before{top:-1px;left:-1px;border-right:none;border-bottom:none;}
+  .bracketed::after{bottom:-1px;right:-1px;border-left:none;border-top:none;}
+  .bracketed .bk-tr{top:-1px;right:-1px;border-left:none;border-bottom:none;}
+  .bracketed .bk-bl{bottom:-1px;left:-1px;border-right:none;border-top:none;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:26px;height:1px;
+    background:var(--gold-dim);
+    display:inline-block;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(10,10,9,0.82);
+    backdrop-filter:blur(14px) saturate(120%);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 40px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .brand{
+    font-family:var(--serif);
+    font-size:20px;
+    letter-spacing:0.04em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand .mark{
+    width:8px;height:8px;
+    border:1px solid var(--gold);
+    transform:rotate(45deg);
+    display:inline-block;
+  }
+  nav ul{
+    display:flex;
+    list-style:none;
+    gap:6px;
+  }
+  nav a{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    padding:10px 16px;
+    border:1px solid transparent;
+    transition:color .25s ease, border-color .25s ease, background .25s ease;
+    position:relative;
+  }
+  nav a:hover{color:var(--gold-soft);}
+  nav a.active{
+    color:var(--gold);
+    border-color:var(--line);
+    background:var(--line-soft);
+  }
+  .nav-toggle{display:none;}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{
+    position:relative;
+    z-index:1;
+    padding:120px 0 80px;
+    scroll-margin-top:82px;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:64px;
+    flex-wrap:wrap;
+    gap:16px;
+    border-bottom:1px solid var(--line-soft);
+    padding-bottom:24px;
+  }
+  .section-head h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(32px,4vw,46px);
+    letter-spacing:0.01em;
+  }
+  .section-num{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-faint);
+    letter-spacing:0.1em;
+  }
+
+  /* ---------- HERO / ABOUT ---------- */
+  #about{padding-top:88px;}
+  .hero{
+    display:grid;
+    grid-template-columns:340px 1fr;
+    gap:72px;
+    align-items:center;
+    padding-bottom:40px;
+    border-bottom:1px solid var(--line-soft);
+    margin-bottom:56px;
+  }
+  .portrait-frame{
+    padding:18px;
+    position:relative;
+  }
+  .portrait-frame img{
+    width:100%;
+    display:block;
+    filter:grayscale(15%) contrast(1.04);
+    aspect-ratio:1/1;
+    object-fit:cover;
+  }
+  .portrait-caption{
+    margin-top:16px;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    text-align:center;
+  }
+  .hero-copy .eyebrow{margin-bottom:22px;}
+  .hero-copy h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(38px,5vw,64px);
+    line-height:1.08;
+    letter-spacing:0.005em;
+    margin-bottom:18px;
+  }
+  .hero-copy h1 em{
+    font-style:italic;
+    color:var(--gold-soft);
+  }
+  .role-line{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--gold);
+    letter-spacing:0.05em;
+    margin-bottom:26px;
+  }
+  .role-line .sep{color:var(--text-faint);margin:0 10px;}
+  .bio{
+    color:var(--text-dim);
+    font-size:16.5px;
+    max-width:560px;
+    margin-bottom:30px;
+  }
+  .meta-row{
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+  }
+  .meta-item{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-dim);
+  }
+  .meta-item span{
+    display:block;
+    font-size:9.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin-bottom:6px;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:center;
+    padding:48px 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .project:last-child{border-bottom:none;}
+  .project:nth-child(even) .project-shot{order:2;}
+  .project-shot{
+    padding:14px;
+    position:relative;
+  }
+  .project-shot img{
+    width:100%;
+    display:block;
+    aspect-ratio:16/10;
+    object-fit:cover;
+    filter:saturate(0.92);
+  }
+  .project-index{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--text-faint);
+    letter-spacing:0.14em;
+    margin-bottom:14px;
+  }
+  .project h3{
+    font-family:var(--serif);
+    font-size:32px;
+    font-weight:500;
+    margin-bottom:14px;
+  }
+  .project p{
+    color:var(--text-dim);
+    font-size:15px;
+    margin-bottom:22px;
+    max-width:440px;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.05em;
+    color:var(--gold-soft);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    background:var(--line-soft);
+  }
+
+  /* ---------- TECH STACK ---------- */
+  .stack-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+  }
+  .stack-col{
+    background:var(--bg);
+    padding:44px 44px;
+  }
+  .stack-col h3{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:30px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .stack-col h3::before{
+    content:'';
+    width:8px;height:8px;
+    border:1px solid var(--gold);
+    transform:rotate(45deg);
+  }
+  .stack-list{list-style:none;}
+  .stack-list li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 0;
+    border-bottom:1px solid var(--line-soft);
+    font-family:var(--serif);
+    font-size:19px;
+  }
+  .stack-list li:last-child{border-bottom:none;}
+  .stack-list li .role-tag{
+    font-family:var(--mono);
+    font-size:9.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+  }
+
+  /* ---------- CONTACT ---------- */
+  #contact{padding-bottom:140px;}
+  .contact-panel{
+    padding:64px 56px;
+    text-align:center;
+    position:relative;
+  }
+  .contact-panel .eyebrow{justify-content:center;margin:0 auto 22px;}
+  .contact-panel .eyebrow::before{display:none;}
+  .contact-panel h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(30px,4vw,42px);
+    margin-bottom:18px;
+  }
+  .contact-panel p{color:var(--text-dim);margin-bottom:36px;}
+  .contact-link{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    font-family:var(--mono);
+    font-size:16px;
+    color:var(--gold-soft);
+    border:1px solid var(--line);
+    padding:16px 30px;
+    transition:background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .contact-link:hover{
+    background:var(--line-soft);
+    border-color:var(--gold);
+    color:var(--gold);
+  }
+  .contact-link svg{width:18px;height:18px;flex-shrink:0;}
+
+  footer{
+    border-top:1px solid var(--line-soft);
+    padding:28px 0;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--text-faint);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .wrap{padding:0 24px;}
+    .nav-inner{padding:16px 24px;}
+    nav ul{
+      position:fixed;
+      top:64px;left:0;right:0;
+      flex-direction:column;
+      background:rgba(10,10,9,0.98);
+      border-bottom:1px solid var(--line-soft);
+      padding:10px 24px 20px;
+      gap:0;
+      transform:translateY(-8px);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease;
+    }
+    nav ul.open{opacity:1;transform:translateY(0);pointer-events:auto;}
+    nav a{display:block;padding:14px 4px;border-bottom:1px solid var(--line-soft);}
+    .nav-toggle{
+      display:block;
+      background:none;border:1px solid var(--line);
+      color:var(--gold);
+      font-family:var(--mono);
+      font-size:11px;
+      letter-spacing:0.1em;
+      padding:9px 14px;
+    }
+    .hero{grid-template-columns:1fr;gap:40px;}
+    .portrait-frame{max-width:280px;margin:0 auto;}
+    .project{grid-template-columns:1fr;gap:28px;}
+    .project:nth-child(even) .project-shot{order:0;}
+    .stack-grid{grid-template-columns:1fr;}
+    .contact-panel{padding:48px 24px;}
+    section{padding:88px 0 60px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand"><span class="mark"></span>D.M. Jamero</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">MENU</button>
+    <nav>
+      <ul id="navList">
+        <li><a href="#about" class="active">About Me</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#stack">Tech Stack</a></li>
+        <li><a href="#contact">Contact Me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="hero">
+      <div>
+        <div class="portrait-frame bracketed">
+          <span class="bk-tr"></span><span class="bk-bl"></span>
+          <img src="profile.jpg" alt="Portrait of Dennis Mark L. Jamero">
+        </div>
+        <div class="portrait-caption">Davao del Norte, Region XI</div>
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow">About Me</div>
+        <h1>Dennis Mark L. <em>Jamero</em></h1>
+        <div class="role-line">FULL STACK DEVELOPER <span class="sep">/</span> MOBILE APP DEVELOPER</div>
+        <p class="bio">
+          I'm a BSIT student at Davao Del Norte State College, building software across the stack —
+          from Flutter mobile apps to PHP-driven web systems. I care about clean architecture,
+          secure authentication, and interfaces that feel considered rather than default.
+        </p>
+        <div class="meta-row">
+          <div class="meta-item"><span>Institution</span>Davao Del Norte State College</div>
+          <div class="meta-item"><span>Program</span>BS Information Technology</div>
+          <div class="meta-item"><span>Location</span>Carmen, Davao del Norte — Region XI, PH</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <div class="section-num">03 SELECTED WORKS</div>
+    </div>
+
+    <div class="project">
+      <div class="project-shot bracketed">
+        <span class="bk-tr"></span><span class="bk-bl"></span>
+        <img src="todo.png" alt="To Do List mobile app screenshot">
+      </div>
+      <div class="project-info">
+        <div class="project-index">PROJECT 01 — MOBILE</div>
+        <h3>To Do List</h3>
+        <p>A task management mobile app with priority levels, due dates, and completion tracking, built on a reactive state layer backed by Firebase.</p>
+        <div class="tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">Dart</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">Riverpod Architecture</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-shot bracketed">
+        <span class="bk-tr"></span><span class="bk-bl"></span>
+        <img src="carrental.png" alt="Car Rental System website screenshot">
+      </div>
+      <div class="project-info">
+        <div class="project-index">PROJECT 02 — WEB</div>
+        <h3>Car Rental System</h3>
+        <p>An online car rental platform with separate employee and customer portals for browsing, booking, and managing vehicle rentals.</p>
+        <div class="tags">
+          <span class="tag">PHP</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-shot bracketed">
+        <span class="bk-tr"></span><span class="bk-bl"></span>
+        <img src="securevault.png" alt="SecureVault authentication system screenshot">
+      </div>
+      <div class="project-info">
+        <div class="project-index">PROJECT 03 — CYBERSECURITY</div>
+        <h3>SecureVault</h3>
+        <p>An authentication system built to explore secure credential storage, using layered password protection to defend against common attacks.</p>
+        <div class="tags">
+          <span class="tag">PHP</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Hash</span>
+          <span class="tag">Salt</span>
+          <span class="tag">Pepper</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section id="stack">
+    <div class="section-head">
+      <h2>Tech Stack</h2>
+      <div class="section-num">FRONTEND / BACKEND</div>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-col">
+        <h3>Frontend</h3>
+        <ul class="stack-list">
+          <li>JavaScript <span class="role-tag">Web</span></li>
+          <li>Flutter <span class="role-tag">Mobile</span></li>
+          <li>Dart <span class="role-tag">Mobile</span></li>
+          <li>Riverpod <span class="role-tag">State Mgmt</span></li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h3>Backend</h3>
+        <ul class="stack-list">
+          <li>PHP <span class="role-tag">Server</span></li>
+          <li>MySQL <span class="role-tag">Database</span></li>
+          <li>Firebase <span class="role-tag">BaaS</span></li>
+          <li>Hash / Salt / Pepper <span class="role-tag">Security</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-panel bracketed">
+      <span class="bk-tr"></span><span class="bk-bl"></span>
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Contact Me</h2>
+      <p>Open to opportunities and collaboration — reach out by email.</p>
+      <a class="contact-link" href="mailto:dennismarkjamero321@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l9 7 9-7"/><rect x="3" y="5" width="18" height="14" rx="1"/></svg>
+        dennismarkjamero321@gmail.com
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  DENNIS MARK L. JAMERO &nbsp;·&nbsp; DAVAO DEL NORTE STATE COLLEGE &nbsp;·&nbsp; 2026
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navList = document.getElementById('navList');
+  navToggle.addEventListener('click', () => navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+  // active link on scroll
+  const links = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector('nav a[href="#' + entry.target.id + '"]');
+        if(active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
